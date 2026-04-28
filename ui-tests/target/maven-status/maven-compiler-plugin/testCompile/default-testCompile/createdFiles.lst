@@ -1,1 +1,7 @@
+com\sdet\ui\tests\LoginTest.class
+com\sdet\ui\utils\ConfigReader.class
+com\sdet\steps\LoginSteps.class
 com\sdetlab\uitests\SauceDemoTitleTest.class
+com\sdet\ui\runners\CucumberTestRunner.class
+com\sdet\ui\pages\BasePage.class
+com\sdet\ui\pages\LoginPage.class
