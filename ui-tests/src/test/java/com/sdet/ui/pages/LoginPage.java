@@ -35,6 +35,12 @@ public class LoginPage extends BasePage {
 
 
 
+
+    }
+
+    public String getErrorMessage() {
+        By errorMessageLocator = By.cssSelector("h3[data-test='error']");
+        return getText(errorMessageLocator);
     }
 }
 

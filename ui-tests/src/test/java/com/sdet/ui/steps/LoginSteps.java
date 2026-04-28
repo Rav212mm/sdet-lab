@@ -46,4 +46,17 @@ public class LoginSteps {
         // Opcjonalnie: zamknij drivera po teście
         driver.quit();
     }
+
+    @When("the user enters username {string} and password {string}")
+    public void theUserEntersUsernameAndPassword(String username, String password) {
+        loginPage.enterUsername(username);
+        loginPage.enterPassword(password);
+        loginPage.clickLoginButton();
+    }
+
+    @Then("the user should see error message {string}")
+    public void theUserShouldSeeErrorMessage(String errorMessage) {
+        String actualErrorMessage = loginPage.getErrorMessage();
+        Assertions.assertEquals(errorMessage, actualErrorMessage);
+    }
 }
