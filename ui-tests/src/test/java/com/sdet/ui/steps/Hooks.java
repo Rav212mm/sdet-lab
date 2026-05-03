@@ -1,0 +1,17 @@
+package com.sdet.ui.steps;
+
+import com.sdet.ui.utils.DriverManager;
+import io.cucumber.java.After;
+import io.cucumber.java.Before;
+public class Hooks {
+
+    @Before
+    public void setUp() {
+        DriverManager.getDriver();
+    }
+
+    @After
+    public void tearDown() {
+        DriverManager.quitDriver();
+    }
+}

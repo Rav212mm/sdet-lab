@@ -15,7 +15,7 @@ public class ConfigReader {
             }
             properties.load(inputStream);
         } catch (IOException e) {
-            throw new RuntimeException("Błąd podczas ładowania config.properties", e);
+            throw new RuntimeException("Nie można załadować pliku config.properties z classpath", e);
         }
     }
 
