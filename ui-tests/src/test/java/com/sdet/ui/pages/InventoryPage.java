@@ -1,6 +1,7 @@
 package com.sdet.ui.pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
@@ -29,12 +30,12 @@ public class InventoryPage extends BasePage {
     }
 
     public int getCartItemCount() {
-        List<WebElement> badges = driver.findElements(cartBadge);
-        if (badges.isEmpty()) {
+        try {
+            waitForVisibility(cartBadge);
+            return Integer.parseInt(driver.findElement(cartBadge).getText());
+        } catch (TimeoutException e) {
             return 0;
         }
-        waitForVisibility(cartBadge);
-        return Integer.parseInt(driver.findElement(cartBadge).getText());
     }
 
     public void goToCart() {
@@ -47,8 +48,10 @@ public class InventoryPage extends BasePage {
     }
 
     public double getTotalPrice() {
-        String[] parts = getText(By.className("summary_subtotal_label")).split("\\$");
-        if (parts.length < 2) throw new RuntimeException("Unexpected price format in summary_subtotal_label");
-        return Double.parseDouble(parts[1]);
+        waitForVisibility(By.className("cart_item"));
+        List<WebElement> priceElements = driver.findElements(By.className("inventory_item_price"));
+        return priceElements.stream()
+                .mapToDouble(el -> Double.parseDouble(el.getText().replace("$", "").trim()))
+                .sum();
     }
 }
