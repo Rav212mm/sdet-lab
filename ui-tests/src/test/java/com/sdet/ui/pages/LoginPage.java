@@ -27,20 +27,18 @@ public class LoginPage extends BasePage {
         click(loginButton);
     }
 
-    // Akcja biznesowa: Logowanie
     public void login(String user, String pass) {
         type(usernameField, user);
         type(passwordField, pass);
         click(loginButton);
-
-
-
-
     }
 
     public String getErrorMessage() {
-        By errorMessageLocator = By.cssSelector("h3[data-test='error']");
-        return getText(errorMessageLocator);
+        try {
+            return getText(By.cssSelector("h3[data-test='error']"));
+        } catch (Exception e) {
+            return "";
+        }
     }
 }
 

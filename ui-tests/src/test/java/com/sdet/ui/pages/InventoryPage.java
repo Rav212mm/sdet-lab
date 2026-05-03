@@ -16,6 +16,7 @@ public class InventoryPage extends BasePage {
     }
 
     public void addProductToCart(String productName) {
+        waitForVisibility(inventoryItems);
         List<WebElement> items = driver.findElements(inventoryItems);
         for (WebElement item : items) {
             String name = item.findElement(By.className("inventory_item_name")).getText();
@@ -33,7 +34,7 @@ public class InventoryPage extends BasePage {
             return 0;
         }
         waitForVisibility(cartBadge);
-        return Integer.parseInt(badges.get(0).getText());
+        return Integer.parseInt(driver.findElement(cartBadge).getText());
     }
 
     public void goToCart() {
