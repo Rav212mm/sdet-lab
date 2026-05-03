@@ -1,7 +1,6 @@
 package com.sdet.ui.steps;
 
 import com.sdet.ui.pages.InventoryPage;
-import com.sdet.ui.pages.LoginPage;
 import com.sdet.ui.utils.DriverManager;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
@@ -13,15 +12,9 @@ import org.openqa.selenium.WebElement;
 import java.util.List;
 import java.util.Map;
 
-public class ShoppingSteps {
+public class ShoppingSteps extends CommonSteps {
 
-    private LoginPage loginPage;
     private InventoryPage inventoryPage;
-
-    private LoginPage getLoginPage() {
-        if (loginPage == null) loginPage = new LoginPage(DriverManager.getDriver());
-        return loginPage;
-    }
 
     private InventoryPage getInventoryPage() {
         if (inventoryPage == null) inventoryPage = new InventoryPage(DriverManager.getDriver());
