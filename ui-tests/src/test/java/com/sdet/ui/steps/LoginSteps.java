@@ -7,6 +7,10 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.junit.jupiter.api.Assertions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class LoginSteps {
 
@@ -28,6 +32,8 @@ public class LoginSteps {
 
     @Then("the user should be redirected to the inventory page")
     public void theUserShouldBeRedirectedToTheInventoryPage() {
+        new WebDriverWait(DriverManager.getDriver(), Duration.ofSeconds(10))
+                .until(ExpectedConditions.urlContains("inventory.html"));
         String expectedUrl = ConfigReader.getProperty("baseUrl") + "inventory.html";
         Assertions.assertEquals(expectedUrl, DriverManager.getDriver().getCurrentUrl());
     }

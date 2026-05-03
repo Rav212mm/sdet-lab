@@ -36,7 +36,7 @@ public class Hooks {
             }
     
             File scrFile = ((TakesScreenshot) DriverManager.getDriver()).getScreenshotAs(OutputType.FILE);
-            String fileName = scenarioName.replaceAll("[^a-zA-Z0-9]", "_") + ".png";
+            String fileName = scenarioName.replaceAll("[^a-zA-Z0-9]", "_") + "_" + System.currentTimeMillis() + ".png";
             Files.copy(scrFile.toPath(), screenshotDir.resolve(fileName), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
         } catch (IOException e) {
             System.err.println("Failed to save screenshot: " + e.getMessage());

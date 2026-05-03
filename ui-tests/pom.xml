@@ -46,7 +46,6 @@
         <dependency>
             <groupId>org.seleniumhq.selenium</groupId>
             <artifactId>selenium-java</artifactId>
-            <version>4.25.0</version> <!-- Spróbuj najnowszej dostępnej wersji -->
         </dependency>
 
         <!-- JUnit 5 (zakładam, że masz go w parent, ale tutaj dodajemy engine do uruchamiania) -->

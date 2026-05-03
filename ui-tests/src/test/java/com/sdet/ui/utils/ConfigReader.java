@@ -20,6 +20,8 @@ public class ConfigReader {
     }
 
     public static String getProperty(String key) {
-        return properties.getProperty(key);
+        String value = properties.getProperty(key);
+        if (value == null) throw new RuntimeException("Brak klucza '" + key + "' w config.properties");
+        return value;
     }
 }
