@@ -46,4 +46,4 @@ Feature: Shopping functionality
 
     Examples:
       | username         | password         | product1        | product2        | product3        | expectedItemCount | expectedTotalPrice |
-      | standard_user    | secret_sauce     | Sauce Labs Backpack | Sauce Labs Bike Light | Sauce Labs Bolt T-Shirt | 3                 | 57.98              |
+      | standard_user    | secret_sauce     | Sauce Labs Backpack | Sauce Labs Bike Light | Sauce Labs Bolt T-Shirt | 3                 | 55.97              |

@@ -12,10 +12,10 @@ Feature: User Login functionality
   @regression
   Scenario Outline: Login with different credentials
     Given the user is on the SauceDemo login page
-    When the user enters username <username> and password <password>
-    Then the user should see error message <errorMessage>
+    When the user enters username "<username>" and password "<password>"
+    Then the user should see error message "<errorMessage>"
 
     Examples:
       | username         | password         | errorMessage                       |
       | locked_out_user  | secret_sauce     | Epic sadface: Sorry, this user has been locked out. |
-      | standard_user    | wrong_password   | Epic sadface: Username and password do not match.   |
+      | standard_user    | wrong_password   | Epic sadface: Username and password do not match any user in this service |

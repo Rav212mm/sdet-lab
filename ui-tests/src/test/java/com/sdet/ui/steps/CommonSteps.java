@@ -16,4 +16,8 @@ public class CommonSteps {
         DriverManager.getDriver().get(ConfigReader.getProperty("baseUrl"));
         loginPage = new LoginPage(DriverManager.getDriver());
     }
+
+    public LoginPage getLoginPage() {
+        return loginPage;
+    }
 }
