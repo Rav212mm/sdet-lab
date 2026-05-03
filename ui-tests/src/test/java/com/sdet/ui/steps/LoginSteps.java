@@ -12,16 +12,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
-public class LoginSteps {
-
-    private LoginPage loginPage;
-
-    @Given("the user is on the SauceDemo login page")
-    public void theUserIsOnTheSauceDemoLoginPage() {
-        DriverManager.getDriver().manage().window().maximize();
-        DriverManager.getDriver().get(ConfigReader.getProperty("baseUrl"));
-        loginPage = new LoginPage(DriverManager.getDriver());
-    }
+public class LoginSteps extends CommonSteps {
 
     @When("the user enters valid username {string} and password {string}")
     public void theUserEntersValidUsernameAndPassword(String username, String password) {

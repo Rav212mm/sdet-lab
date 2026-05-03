@@ -2,7 +2,6 @@ package com.sdet.ui.steps;
 
 import com.sdet.ui.utils.DriverManager;
 import io.cucumber.java.After;
-import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
@@ -14,11 +13,6 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 
 public class Hooks {
-
-    @Before
-    public void setUp() {
-        DriverManager.getDriver();
-    }
 
     @After
     public void tearDown(Scenario scenario) {
@@ -34,7 +28,7 @@ public class Hooks {
             if (!Files.exists(screenshotDir)) {
                 Files.createDirectories(screenshotDir);
             }
-    
+
             File scrFile = ((TakesScreenshot) DriverManager.getDriver()).getScreenshotAs(OutputType.FILE);
             String fileName = scenarioName.replaceAll("[^a-zA-Z0-9]", "_") + "_" + System.currentTimeMillis() + ".png";
             Files.copy(scrFile.toPath(), screenshotDir.resolve(fileName), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
