@@ -45,4 +45,43 @@ public class ApiTest {
                 .statusCode(200);
     }
 
+    @Test
+    void shouldCreateUser() {
+        String requestBody = "{ \"name\": \"Jan Kowalski\", \"job\": \"SDET\" }";
+
+        Response response = RestAssured.given()
+                .contentType("application/json")
+                .body(requestBody)
+                .when().post("/users")
+                .then()
+                .statusCode(201)
+                .extract().response();
+
+        String id = response.jsonPath().getString("id");
+        assertThat(id).isNotNull();
+    }
+
+    @Test
+    void shouldUpdateUser() {
+        String requestBody = "{ \"name\": \"Jan Nowak\", \"job\": \"Senior SDET\" }";
+
+        Response response = RestAssured.given()
+                .contentType("application/json")
+                .body(requestBody)
+                .when().put("/users/2")
+                .then()
+                .statusCode(200)
+                .extract().response();
+
+        String name = response.jsonPath().getString("name");
+        assertThat(name).isEqualTo("Jan Nowak");
+    }
+
+    @Test
+    void shouldDeleteUser() {
+        // JSONPlaceholder returns 200 (not 204) for DELETE
+        Response response = RestAssured.given().when().delete("/users/2");
+        assertThat(response.getStatusCode()).isEqualTo(200);
+    }
+
 }
