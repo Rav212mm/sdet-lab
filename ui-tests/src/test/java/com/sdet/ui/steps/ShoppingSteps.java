@@ -12,7 +12,13 @@ import org.openqa.selenium.WebElement;
 import java.util.List;
 import java.util.Map;
 
-public class ShoppingSteps extends CommonSteps {
+public class ShoppingSteps {
+
+    private final CommonSteps commonSteps;
+
+    public ShoppingSteps(CommonSteps commonSteps) {
+        this.commonSteps = commonSteps;
+    }
 
     private InventoryPage inventoryPage;
 
@@ -23,9 +29,9 @@ public class ShoppingSteps extends CommonSteps {
 
     @When("the user logs in with username {string} and password {string}")
     public void userLogsIn(String username, String password) {
-        getLoginPage().enterUsername(username);
-        getLoginPage().enterPassword(password);
-        getLoginPage().clickLoginButton();
+        commonSteps.getLoginPage().enterUsername(username);
+        commonSteps.getLoginPage().enterPassword(password);
+        commonSteps.getLoginPage().clickLoginButton();
     }
 
     @And("the user adds following products to cart:")
