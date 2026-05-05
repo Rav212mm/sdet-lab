@@ -6,6 +6,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class InventoryPage extends BasePage {
 
@@ -43,13 +44,17 @@ public class InventoryPage extends BasePage {
     }
 
     public List<WebElement> getCartItems() {
-        waitForVisibility(By.className("cart_item"));
-        return driver.findElements(By.className("cart_item"));
+        waitForVisibility(By.cssSelector(".cart_item"));
+        return driver.findElements(By.cssSelector(".cart_item"));
     }
 
     public double getTotalPrice() {
-        waitForVisibility(By.className("cart_item"));
-        List<WebElement> priceElements = driver.findElements(By.className("inventory_item_price"));
+        // Wait for cart items to be present
+        waitForVisibility(By.cssSelector(".cart_item"));
+        
+        // Extract all price elements using data-test attribute
+        List<WebElement> priceElements = driver.findElements(By.cssSelector("[data-test='inventory-item-price']"));
+        
         return priceElements.stream()
                 .mapToDouble(el -> Double.parseDouble(el.getText().replace("$", "").trim()))
                 .sum();
