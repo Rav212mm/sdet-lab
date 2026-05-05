@@ -1,0 +1,16 @@
+image: maven:3.9-openjdk-17
+
+pipelines:
+  branches:
+    main:
+      - step:
+          name: Run Tests & Build
+          script:
+            - mvn clean test
+            - mvn package
+          artifacts:
+            - target/*.jar
+
+definitions:
+  caches:
+    maven: ~/.m2
