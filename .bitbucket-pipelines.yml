@@ -1,15 +1,15 @@
-image: maven:3.9-openjdk-17
+image: maven:3.9-openjdk-21
 
 pipelines:
   branches:
     main:
       - step:
-          name: Run Tests & Build
+          name: Run API Tests & Build
           script:
-            - mvn clean test
-            - mvn package
+            - mvn clean package
           artifacts:
-            - target/*.jar
+            - "**/target/*.jar"
+            - "**/target/surefire-reports/*.xml"
 
 definitions:
   caches:
