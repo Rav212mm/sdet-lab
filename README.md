@@ -31,3 +31,12 @@ The project is organized into the following modules:
 Thanks to the Maven Wrapper, you do not need to have Maven pre-installed on your system. Use the following commands:
 
 **Windows:**
+
+**Linux/Mac:**
+
+
+## How to Run Tests
+1. `./mvnw clean test`
+
+## CI/CD Status
+[![CI](https://github.com/username/sdet-lab/actions/workflows/test.yml/badge.svg)](https://github.com/username/sdet-lab/actions)
