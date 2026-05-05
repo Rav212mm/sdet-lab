@@ -1,10 +1,12 @@
 package com.sdet.ui.pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class InventoryPage extends BasePage {
 
@@ -29,12 +31,12 @@ public class InventoryPage extends BasePage {
     }
 
     public int getCartItemCount() {
-        List<WebElement> badges = driver.findElements(cartBadge);
-        if (badges.isEmpty()) {
+        try {
+            waitForVisibility(cartBadge);
+            return Integer.parseInt(driver.findElement(cartBadge).getText());
+        } catch (TimeoutException e) {
             return 0;
         }
-        waitForVisibility(cartBadge);
-        return Integer.parseInt(driver.findElement(cartBadge).getText());
     }
 
     public void goToCart() {
@@ -42,13 +44,19 @@ public class InventoryPage extends BasePage {
     }
 
     public List<WebElement> getCartItems() {
-        waitForVisibility(By.className("cart_item"));
-        return driver.findElements(By.className("cart_item"));
+        waitForVisibility(By.cssSelector(".cart_item"));
+        return driver.findElements(By.cssSelector(".cart_item"));
     }
 
     public double getTotalPrice() {
-        String[] parts = getText(By.className("summary_subtotal_label")).split("\\$");
-        if (parts.length < 2) throw new RuntimeException("Unexpected price format in summary_subtotal_label");
-        return Double.parseDouble(parts[1]);
+        // Wait for cart items to be present
+        waitForVisibility(By.cssSelector(".cart_item"));
+        
+        // Extract all price elements using data-test attribute
+        List<WebElement> priceElements = driver.findElements(By.cssSelector("[data-test='inventory-item-price']"));
+        
+        return priceElements.stream()
+                .mapToDouble(el -> Double.parseDouble(el.getText().replace("$", "").trim()))
+                .sum();
     }
 }
