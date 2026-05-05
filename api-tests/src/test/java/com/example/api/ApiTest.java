@@ -6,6 +6,10 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * REST API tests using Rest Assured against JSONPlaceholder (<a href="https://jsonplaceholder.typicode.com">jsonplaceholder.typicode.com</a>).
+ * Covers: status code validation, response body content, and JSON schema field presence.
+ */
 public class ApiTest {
 
     @BeforeAll
@@ -13,6 +17,7 @@ public class ApiTest {
         RestAssured.baseURI = "https://jsonplaceholder.typicode.com";
     }
 
+    // Verifies that GET /posts returns HTTP 200 and a non-empty list of post IDs
     @Test
     void shouldGetPosts() {
         Response response = RestAssured.get("/posts");
@@ -20,6 +25,7 @@ public class ApiTest {
         assertThat(response.jsonPath().getList("id")).isNotEmpty();
     }
 
+    // Verifies that GET /posts/1 returns HTTP 200 and the expected post title
     @Test
     void shouldGetPostById() {
         Response response = RestAssured.get("/posts/1");
@@ -28,6 +34,7 @@ public class ApiTest {
                 .contains("sunt aut facere repellat");
     }
 
+    // Verifies that GET /posts/1 response contains required fields: id and title
     @Test
     void shouldValidatePostSchema() {
         RestAssured.given()
