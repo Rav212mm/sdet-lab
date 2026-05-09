@@ -1,5 +1,6 @@
 package com.example.api;
 
+import io.qameta.allure.restassured.AllureRestAssured;
 import io.restassured.RestAssured;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.builder.ResponseSpecBuilder;
@@ -27,6 +28,7 @@ public class ApiTest {
         requestSpec = new RequestSpecBuilder()
                 .setBaseUri("https://jsonplaceholder.typicode.com")
                 .setContentType(ContentType.JSON)
+                .addFilter(new AllureRestAssured())
                 .build();
 
         responseSpec = new ResponseSpecBuilder()
