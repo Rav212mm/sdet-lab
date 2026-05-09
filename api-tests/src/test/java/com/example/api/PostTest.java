@@ -1,5 +1,6 @@
 package com.example.api;
 
+import io.qameta.allure.restassured.AllureRestAssured;
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.BeforeAll;
@@ -12,6 +13,7 @@ public class PostTest {
     @BeforeAll
     static void setup() {
         RestAssured.baseURI = "https://jsonplaceholder.typicode.com";
+        RestAssured.filters(new AllureRestAssured());
     }
 
     @Test

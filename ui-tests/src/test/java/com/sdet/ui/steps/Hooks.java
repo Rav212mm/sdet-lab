@@ -3,10 +3,11 @@ package com.sdet.ui.steps;
 import com.sdet.ui.utils.DriverManager;
 import io.cucumber.java.After;
 import io.cucumber.java.Scenario;
+import io.qameta.allure.Allure;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 
-import java.io.File;
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -24,14 +25,18 @@ public class Hooks {
 
     private void takeScreenshot(String scenarioName) {
         try {
-            Path screenshotDir = Paths.get("target", "screenshots");
-            if (!Files.exists(screenshotDir)) {
-                Files.createDirectories(screenshotDir);
-            }
+            byte[] screenshot = ((TakesScreenshot) DriverManager.getDriver())
+                    .getScreenshotAs(OutputType.BYTES);
 
-            File scrFile = ((TakesScreenshot) DriverManager.getDriver()).getScreenshotAs(OutputType.FILE);
-            String fileName = scenarioName.replaceAll("[^a-zA-Z0-9]", "_") + "_" + System.currentTimeMillis() + ".png";
-            Files.copy(scrFile.toPath(), screenshotDir.resolve(fileName), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            Allure.addAttachment("Screenshot: " + scenarioName,
+                    "image/png", new ByteArrayInputStream(screenshot), "png");
+
+            Path screenshotDir = Paths.get("target", "screenshots");
+            if (!Files.exists(screenshotDir)) Files.createDirectories(screenshotDir);
+            String fileName = scenarioName.replaceAll("[^a-zA-Z0-9]", "_")
+                    + "_" + System.currentTimeMillis() + ".png";
+            Files.write(screenshotDir.resolve(fileName), screenshot);
+
         } catch (IOException e) {
             System.err.println("Failed to save screenshot: " + e.getMessage());
         }
