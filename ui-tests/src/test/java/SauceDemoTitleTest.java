@@ -19,10 +19,11 @@ class SauceDemoTitleTest {
     void setUp() {
         // Konfiguracja opcji Chrome
         var options = new ChromeOptions();
-        options.addArguments("--remote-allow-origins=*");
         options.addArguments("--headless=new");
-
-        // Inicjalizacja sterownika (Selenium 4 używa Selenium Manager)
+        options.addArguments("--no-sandbox");
+        options.addArguments("--disable-dev-shm-usage");
+        options.addArguments("--disable-gpu");
+        options.addArguments("--window-size=1920,1080");
         driver = new ChromeDriver(options);
     }
 
