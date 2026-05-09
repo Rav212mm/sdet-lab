@@ -28,9 +28,9 @@ pipelines:
         services:
           - selenium
         script:
+          - until curl -sf http://localhost:4444/status | grep -q '"ready":true'; do sleep 2; done
+          - export GRID_URL=http://localhost:4444
           - mvn test -pl ui-tests --no-transfer-progress -Dcucumber.filter.tags="not @known-bug"
-        variables:
-          GRID_URL: http://localhost:4444
         artifacts:
           - ui-tests/target/surefire-reports/**
           - ui-tests/target/cucumber-reports/**
