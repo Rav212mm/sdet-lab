@@ -3,6 +3,11 @@ image: maven:3.9.6-eclipse-temurin-21
 definitions:
   caches:
     maven: ~/.m2/repository
+  services:
+    selenium:
+      image: selenium/standalone-chrome:4.20
+      ports:
+        - 4444
 
 pipelines:
   default:
@@ -17,18 +22,16 @@ pipelines:
           - api-tests/target/surefire-reports/**
 
     - step:
-        name: UI Tests (Selenium + Cucumber)
+        name: UI Tests (Selenium Grid)
         caches:
           - maven
+        services:
+          - selenium
         script:
-          - apt-get update -qq
-          - apt-get install -y -qq wget gnupg ca-certificates
-          - wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | apt-key add -
-          - echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google-chrome.list
-          - apt-get update -qq
-          - apt-get install -y -qq google-chrome-stable
           - mvn test -pl ui-tests --no-transfer-progress -Dcucumber.filter.tags="not @known-bug"
+        variables:
+          GRID_URL: http://localhost:4444
         artifacts:
           - ui-tests/target/surefire-reports/**
           - ui-tests/target/cucumber-reports/**
-          - ui-tests/target/screenshots/**
+          - ui-tests/target/allure-results/**
