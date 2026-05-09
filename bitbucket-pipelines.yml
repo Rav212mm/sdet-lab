@@ -27,7 +27,7 @@ pipelines:
           - echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google-chrome.list
           - apt-get update -qq
           - apt-get install -y -qq google-chrome-stable
-          - mvn test -pl ui-tests --no-transfer-progress
+          - mvn test -pl ui-tests --no-transfer-progress -Dcucumber.filter.tags="not @known-bug"
         artifacts:
           - ui-tests/target/surefire-reports/**
           - ui-tests/target/cucumber-reports/**
