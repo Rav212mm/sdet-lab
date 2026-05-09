@@ -23,7 +23,9 @@ public class InventoryPage extends BasePage {
         for (WebElement item : items) {
             String name = item.findElement(By.className("inventory_item_name")).getText();
             if (name.equals(productName)) {
-                item.findElement(By.tagName("button")).click();
+                WebElement button = item.findElement(By.tagName("button"));
+                button.click();
+                wait.until(ExpectedConditions.textToBePresentInElement(button, "Remove"));
                 return;
             }
         }
