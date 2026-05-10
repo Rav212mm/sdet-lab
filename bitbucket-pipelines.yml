@@ -35,3 +35,12 @@ pipelines:
           - ui-tests/target/surefire-reports/**
           - ui-tests/target/cucumber-reports/**
           - ui-tests/target/allure-results/**
+
+    - step:
+        name: Performance Tests (Gatling)
+        caches:
+          - maven
+        script:
+          - mvn gatling:test -pl perf-tests --no-transfer-progress
+        artifacts:
+          - perf-tests/target/gatling/**
