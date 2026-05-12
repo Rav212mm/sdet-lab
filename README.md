@@ -105,6 +105,74 @@ mvn clean test -pl ui-tests -Dcucumber.filter.tags="not @known-bug"
 
 ---
 
+## Viewing Reports
+
+### Allure (API tests + UI tests)
+
+Allure reports require a one-time CLI installation: [allure.qameta.io/allure2](https://allure.qameta.io/allure2/docs/latest/gettingstarted/installation/).
+
+```bash
+# Generate and open report for API tests
+mvn clean test -pl api-tests
+allure serve api-tests/target/allure-results
+
+# Generate and open report for UI tests
+mvn clean test -pl ui-tests
+allure serve ui-tests/target/allure-results
+```
+
+The `allure serve` command generates the report and opens it automatically in the browser.
+
+To generate a static report without opening it:
+```bash
+allure generate api-tests/target/allure-results -o api-tests/target/allure-report --clean
+# then open: api-tests/target/allure-report/index.html
+```
+
+---
+
+### Cucumber HTML report (UI tests)
+
+Generated automatically after each `ui-tests` run:
+
+```
+ui-tests/target/cucumber-reports/report.html
+```
+
+Open the file directly in a browser — no additional tools needed.
+
+---
+
+### Gatling report (performance tests)
+
+Generated automatically after each `perf-tests` run:
+
+```
+perf-tests/target/gatling/<simulation-timestamp>/index.html
+```
+
+```bash
+# Run tests, then open the report (PowerShell)
+mvn clean test -pl perf-tests
+Start-Process (Get-ChildItem perf-tests/target/gatling/*/index.html | Select-Object -Last 1).FullName
+
+# Linux/Mac
+mvn clean test -pl perf-tests
+open perf-tests/target/gatling/*/index.html
+```
+
+---
+
+### Surefire plain-text reports
+
+Available for all modules after any test run:
+
+```
+<module>/target/surefire-reports/
+```
+
+---
+
 ## CI/CD
 
 ### Bitbucket Pipelines (3 sequential steps)
