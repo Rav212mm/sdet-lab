@@ -1,6 +1,6 @@
 # sdet-lab
 
-A multi-module Maven automation testing project covering unit, API and UI layers.
+A multi-module Maven test automation project covering unit, API, UI, and performance layers.
 
 [![CI](https://github.com/Rav212mm/sdet-lab/actions/workflows/test.yml/badge.svg)](https://github.com/Rav212mm/sdet-lab/actions)
 [![Bitbucket Pipelines](https://img.shields.io/bitbucket/pipelines/sdet-lab/sdet-lab/main)](https://bitbucket.org/sdet-lab/sdet-lab/pipelines)
@@ -13,32 +13,36 @@ A multi-module Maven automation testing project covering unit, API and UI layers
 graph TD
     Parent["sdet-lab-parent\n(Maven Aggregator)"]
 
-    Parent --> Core["core\nJUnit 5 unit tests\nJava 21: records, sealed"]
-    Parent --> API["api-tests\nRest Assured 5.4\nRequestSpec + ResponseSpec\nJSON Schema validation"]
-    Parent --> UI["ui-tests\nSelenium 4 + Cucumber BDD\nPage Object Model"]
+    Parent --> Core["core\nJUnit 5 unit tests\nJava 21"]
+    Parent --> API["api-tests\nRest Assured 5.5.6\nRequestSpec + ResponseSpec\nJSON Schema + Pact contract tests\nAllure reporting"]
+    Parent --> UI["ui-tests\nSelenium 4.43.0 + Cucumber 7.18\nPage Object Model\nAllure reporting"]
+    Parent --> Perf["perf-tests\nGatling 3.11.5\nSmoke & Load scenarios"]
 
     API -->|"GET/POST/PUT/DELETE"| JSONPlaceholder["JSONPlaceholder\n(mock REST API)"]
-    UI -->|"headless Chrome"| SauceDemo["SauceDemo\n(test web app)"]
+    UI -->|"Chrome / Selenium Grid"| SauceDemo["SauceDemo\n(test web app)"]
+    Perf -->|"HTTP load"| JSONPlaceholder
 
-    CI["CI/CD\nGitHub Actions\nBitbucket Pipelines"]
+    CI["CI/CD"]
     CI -->|"mvn test -pl core,api-tests"| API
     CI -->|"mvn test -pl ui-tests\nnot @known-bug"| UI
+    CI -->|"mvn gatling:test\n-pl perf-tests"| Perf
 ```
-
-> Full architecture details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
 ---
 
 ## Tech Stack
 
-| Layer | Technology |
-|---|---|
-| Language | Java 21 (records, sealed interfaces, pattern matching) |
-| Build | Maven 3.9 + Maven Wrapper |
-| Unit tests | JUnit 5 + AssertJ |
-| API tests | Rest Assured 5.4 + JSON Schema Validator |
-| UI tests | Selenium WebDriver 4 + Cucumber 7 (BDD) |
-| CI/CD | GitHub Actions + Bitbucket Pipelines |
+| Layer | Technology | Version |
+|---|---|---|
+| Language | Java | 21 LTS |
+| Build | Maven + Maven Wrapper | 3.9 |
+| Unit tests | JUnit 5 + AssertJ | 5.12.2 / 3.25.3 |
+| API tests | REST Assured + JSON Schema Validator | 5.5.6 |
+| Contract testing | Pact (consumer + provider) | 4.6.16 |
+| UI tests | Selenium WebDriver + Cucumber BDD | 4.43.0 / 7.18.0 |
+| Reporting | Allure | 2.27.0 |
+| Performance tests | Gatling | 3.11.5 |
+| CI/CD | GitHub Actions + Bitbucket Pipelines | — |
 
 ---
 
@@ -46,29 +50,82 @@ graph TD
 
 ```
 sdet-lab/
-├── core/          # Business logic + JUnit 5 unit tests
-├── api-tests/     # REST API tests (JSONPlaceholder)
-├── ui-tests/      # UI tests: Selenium + Cucumber + Page Object Model
-└── docs/          # Architecture documentation
+├── core/                        # Business logic + JUnit 5 unit tests
+├── api-tests/                   # REST API tests (JSONPlaceholder)
+│   ├── ApiTest.java             #   GET/POST/PUT/DELETE + JSON Schema validation
+│   ├── PostTest.java            #   /posts resource tests
+│   ├── UpdateDeleteTest.java    #   PUT/DELETE
+│   ├── ConsumerPostsTest.java   #   Pact consumer contract
+│   └── ProviderJSONPlaceholderTest.java  # Pact provider verification
+├── ui-tests/                    # UI tests: Selenium + Cucumber + Page Object Model
+│   ├── pages/                   #   BasePage, LoginPage, InventoryPage, CartPage, SearchPage
+│   ├── steps/                   #   step definitions + Hooks
+│   ├── runners/                 #   CucumberTestRunner
+│   ├── utils/                   #   DriverManager, ConfigReader, TestDataLoader
+│   └── features/                #   login.feature, search.feature, shopping.feature
+└── perf-tests/                  # Gatling performance tests
+    └── PostsSimulation.java     #   smoke (1 user) + load (ramp 50 users / 10s)
 ```
 
 ---
 
 ## How to Run Tests
 
-**Linux/Mac:**
+**All modules:**
 ```bash
+# Linux/Mac
 ./mvnw clean test
-```
 
-**Windows:**
-```bash
+# Windows
 mvnw.cmd clean test
 ```
 
 **Single module:**
 ```bash
-./mvnw test -pl api-tests
-./mvnw test -pl ui-tests
-./mvnw test -pl core
+mvn clean test -pl api-tests
+mvn clean test -pl ui-tests
+mvn clean test -pl core
+mvn clean test -pl perf-tests
 ```
+
+**Performance tests — scenarios:**
+```bash
+# Smoke (default): 1 user, 5 requests
+mvn clean test -pl perf-tests
+
+# Load: ramp 50 users / 10s, duration 1 min
+mvn clean test -pl perf-tests -Dscenario=load
+```
+
+**UI tests with Cucumber tag filter:**
+```bash
+mvn clean test -pl ui-tests -Dcucumber.filter.tags="@login"
+mvn clean test -pl ui-tests -Dcucumber.filter.tags="not @known-bug"
+```
+
+---
+
+## CI/CD
+
+### Bitbucket Pipelines (3 sequential steps)
+
+| Step | Command | Artifacts |
+|---|---|---|
+| Unit & API Tests | `mvn test -pl core,api-tests` | surefire-reports |
+| UI Tests (Selenium Grid) | `mvn test -pl ui-tests` (not @known-bug) | surefire-reports, cucumber-reports, allure-results |
+| Performance Tests | `mvn gatling:test -pl perf-tests` | gatling/ |
+
+UI tests run against Selenium Grid (`selenium/standalone-chrome:4.20`).
+
+### GitHub Actions
+
+Runs `./mvnw test` on every push (ubuntu-latest, Java 21).
+
+---
+
+## Gatling Performance Assertions
+
+| Scenario | Assertion |
+|---|---|
+| Smoke | p95 < 2000 ms, errors < 1% |
+| Load | p95 < 1000 ms, mean < 500 ms, errors < 1%, throughput > 10 req/s |
