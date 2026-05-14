@@ -2,13 +2,26 @@ name: CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
-  build-and-test:
+  # ── Parallel matrix: każdy moduł jako osobny job ─────────────────────────
+  test:
+    name: "${{ matrix.name }}"
     runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false   # uruchom wszystkie joby nawet jeśli jeden failuje
+      matrix:
+        include:
+          - module: core
+            name: "Unit Tests (core)"
+          - module: api-tests
+            name: "API Tests"
+          - module: db-tests
+            name: "DB Integration Tests"
 
     steps:
       - name: Checkout
@@ -19,14 +32,42 @@ jobs:
         with:
           java-version: '21'
           distribution: 'temurin'
-          cache: maven
 
-      - name: Run unit and API tests
-        run: mvn clean test -pl core,api-tests --no-transfer-progress
+      # ── Cache ~/.m2 — klucz zmienia się tylko gdy zmieni się pom.xml ──────
+      - name: Cache Maven dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository
+          key: maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
+          restore-keys: |
+            maven-${{ runner.os }}-
 
-      - name: Upload surefire reports
+      - name: Run ${{ matrix.name }}
+        env:
+          DOCKER_HOST: unix:///var/run/docker.sock
+          TESTCONTAINERS_RYUK_DISABLED: "true"
+        run: mvn clean test -pl ${{ matrix.module }} --no-transfer-progress
+
+      - name: Upload Surefire reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: surefire-reports
-          path: '**/target/surefire-reports/*.xml'
+          name: surefire-${{ matrix.module }}
+          path: ${{ matrix.module }}/target/surefire-reports/*.xml
+
+  # ── Summary job: czeka na wszystkie matrix joby (demonstracja needs) ─────
+  summary:
+    name: "CI Summary"
+    runs-on: ubuntu-latest
+    needs: test
+    if: always()
+
+    steps:
+      - name: Evaluate results
+        run: |
+          echo "Matrix result: ${{ needs.test.result }}"
+          if [ "${{ needs.test.result }}" != "success" ]; then
+            echo "One or more test jobs failed."
+            exit 1
+          fi
+          echo "All test jobs passed."
