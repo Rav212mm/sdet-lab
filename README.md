@@ -2,7 +2,7 @@
 
 A multi-module Maven test automation project covering unit, API, UI, and performance layers.
 
-[![CI](https://github.com/Rav212mm/sdet-lab/actions/workflows/test.yml/badge.svg)](https://github.com/Rav212mm/sdet-lab/actions)
+[![CI](https://github.com/Rav212mm/sdet-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/Rav212mm/sdet-lab/actions/workflows/ci.yml)
 [![Bitbucket Pipelines](https://img.shields.io/bitbucket/pipelines/sdet-lab/sdet-lab/main)](https://bitbucket.org/sdet-lab/sdet-lab/pipelines)
 
 ---
@@ -14,18 +14,20 @@ graph TD
     Parent["sdet-lab-parent\n(Maven Aggregator)"]
 
     Parent --> Core["core\nJUnit 5 unit tests\nJava 21"]
-    Parent --> API["api-tests\nRest Assured 5.5.6\nRequestSpec + ResponseSpec\nJSON Schema + Pact contract tests\nAllure reporting"]
+    Parent --> API["api-tests\nRest Assured 5.5.6\nApiSpecifications · POJO deserialization\nStrict JSON Schema · Pact contracts\nAllure reporting"]
     Parent --> UI["ui-tests\nSelenium 4.43.0 + Cucumber 7.18\nPage Object Model\nAllure reporting"]
     Parent --> Perf["perf-tests\nGatling 3.11.5\nSmoke & Load scenarios"]
+    Parent --> DB["db-tests\nTestcontainers 1.21.0\nPostgreSQL JDBC 42.7.3\nAllure @Step"]
 
-    API -->|"GET/POST/PUT/DELETE"| JSONPlaceholder["JSONPlaceholder\n(mock REST API)"]
+    API -->|"GET/POST/PUT/DELETE\nquery params · chained requests"| JSONPlaceholder["JSONPlaceholder\n(mock REST API)"]
     UI -->|"Chrome / Selenium Grid"| SauceDemo["SauceDemo\n(test web app)"]
     Perf -->|"HTTP load"| JSONPlaceholder
+    DB -->|"JDBC · Testcontainers"| Postgres["PostgreSQL 16\n(Docker container)"]
 
-    CI["CI/CD"]
-    CI -->|"mvn test -pl core,api-tests"| API
-    CI -->|"mvn test -pl ui-tests\nnot @known-bug"| UI
-    CI -->|"mvn gatling:test\n-pl perf-tests"| Perf
+    CI["GitHub Actions CI\n3 parallel jobs · Maven cache"]
+    CI -->|"Unit Tests"| Core
+    CI -->|"API Tests"| API
+    CI -->|"DB Integration Tests"| DB
 ```
 
 ---
@@ -40,9 +42,10 @@ graph TD
 | API tests | REST Assured + JSON Schema Validator | 5.5.6 |
 | Contract testing | Pact (consumer + provider) | 4.6.16 |
 | UI tests | Selenium WebDriver + Cucumber BDD | 4.43.0 / 7.18.0 |
+| DB integration | Testcontainers + PostgreSQL JDBC | 1.21.0 / 42.7.3 |
 | Reporting | Allure | 2.27.0 |
 | Performance tests | Gatling | 3.11.5 |
-| CI/CD | GitHub Actions + Bitbucket Pipelines | — |
+| CI/CD | GitHub Actions (matrix) + Bitbucket Pipelines | — |
 
 ---
 
@@ -52,11 +55,19 @@ graph TD
 sdet-lab/
 ├── core/                        # Business logic + JUnit 5 unit tests
 ├── api-tests/                   # REST API tests (JSONPlaceholder)
-│   ├── ApiTest.java             #   GET/POST/PUT/DELETE + JSON Schema validation
+│   ├── ApiSpecifications.java   #   shared RequestSpec + ResponseSpec (ok/created)
+│   ├── Post.java                #   POJO record for type-safe JSON deserialization
+│   ├── PostsAdvancedTest.java   #   query params, chained requests, strict JSON Schema
+│   ├── ApiTest.java             #   GET/POST/PUT/DELETE + schema validation
 │   ├── PostTest.java            #   /posts resource tests
 │   ├── UpdateDeleteTest.java    #   PUT/DELETE
 │   ├── ConsumerPostsTest.java   #   Pact consumer contract
-│   └── ProviderJSONPlaceholderTest.java  # Pact provider verification
+│   ├── ProviderJSONPlaceholderTest.java  # Pact provider verification
+│   └── schemas/                 #   post-schema.json, posts-array-schema.json
+├── db-tests/                    # DB integration tests (Testcontainers + PostgreSQL)
+│   ├── User.java                #   Java record (id, name, email)
+│   ├── UserRepository.java      #   JDBC operations with Allure @Step
+│   └── UserRepositoryTest.java  #   3 integration tests with real PostgreSQL container
 ├── ui-tests/                    # UI tests: Selenium + Cucumber + Page Object Model
 │   ├── pages/                   #   BasePage, LoginPage, InventoryPage, CartPage, SearchPage
 │   ├── steps/                   #   step definitions + Hooks
@@ -86,6 +97,9 @@ mvn clean test -pl api-tests
 mvn clean test -pl ui-tests
 mvn clean test -pl core
 mvn clean test -pl perf-tests
+
+# DB integration tests — requires Docker running locally
+mvn clean test -pl db-tests
 ```
 
 **Performance tests — scenarios:**
@@ -185,9 +199,17 @@ Available for all modules after any test run:
 
 UI tests run against Selenium Grid (`selenium/standalone-chrome:4.20`).
 
-### GitHub Actions
+### GitHub Actions (3 parallel jobs)
 
-Runs `./mvnw test` on every push (ubuntu-latest, Java 21).
+| Job | Module | What runs |
+|---|---|---|
+| Unit Tests | `core` | JUnit 5 |
+| API Tests | `api-tests` | Rest Assured + Pact |
+| DB Integration Tests | `db-tests` | Testcontainers + PostgreSQL |
+
+- Maven dependencies cached with `actions/cache@v4` (key: `hashFiles('**/pom.xml')`)
+- `fail-fast: false` — all modules run even if one fails
+- `CI Summary` job gates the overall result via `needs: test`
 
 ---
 
