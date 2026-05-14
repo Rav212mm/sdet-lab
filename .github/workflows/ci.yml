@@ -54,6 +54,7 @@ jobs:
         with:
           name: surefire-${{ matrix.module }}
           path: ${{ matrix.module }}/target/surefire-reports/*.xml
+          if-no-files-found: ignore
 
   # ── Summary job: czeka na wszystkie matrix joby (demonstracja needs) ─────
   summary:
