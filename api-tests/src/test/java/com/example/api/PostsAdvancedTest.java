@@ -14,6 +14,8 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 import static org.assertj.core.api.Assertions.assertThat;
 
 @Feature("Rest Assured — zaawansowane techniki")
+@org.junit.jupiter.api.Tag("api")
+@org.junit.jupiter.api.Tag("regression")
 class PostsAdvancedTest {
 
     @Test
