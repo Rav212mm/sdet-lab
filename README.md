@@ -117,6 +117,30 @@ mvn clean test -pl ui-tests -Dcucumber.filter.tags="@login"
 mvn clean test -pl ui-tests -Dcucumber.filter.tags="not @known-bug"
 ```
 
+**JUnit 5 tag filter (API + DB tests):**
+
+All test classes carry `@Tag` annotations for selective execution:
+
+| Tag | Classes |
+|---|---|
+| `smoke` | `ApiTest`, `PostTest`, `UpdateDeleteTest`, `LoginTest` |
+| `regression` | `PostsAdvancedTest` |
+| `api` | all api-tests classes |
+| `db` | `UserRepositoryTest` |
+| `integration` | `UserRepositoryTest` |
+| `ui` | `LoginTest` |
+
+```bash
+# Run only smoke tests across all modules
+mvn clean test -Dgroups=smoke
+
+# Run only API tests
+mvn clean test -pl api-tests -Dgroups=api
+
+# Exclude slow integration tests
+mvn clean test -DexcludedGroups=integration
+```
+
 ---
 
 ## Viewing Reports
