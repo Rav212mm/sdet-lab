@@ -1,15 +1,18 @@
 package com.sdet.ui.utils;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.InputStream;
 import java.util.List;
 
 public class TestDataLoader {
     private static final ObjectMapper mapper = new ObjectMapper();
 
     public static List<User> loadUsersFromJson() throws Exception {
-        File file = new File("src/test/resources/data/users.json");
-        return mapper.readValue(file, mapper.getTypeFactory().constructCollectionType(List.class, User.class));
+        try (InputStream is = TestDataLoader.class.getClassLoader().getResourceAsStream("data/users.json")) {
+            if (is == null) throw new FileNotFoundException("data/users.json not found on classpath");
+            return mapper.readValue(is, mapper.getTypeFactory().constructCollectionType(List.class, User.class));
+        }
     }
 
     public static User findUserByRole(String role) throws Exception {

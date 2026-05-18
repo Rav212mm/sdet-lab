@@ -5,10 +5,13 @@ import com.sdet.ui.utils.ConfigReader;
 import com.sdet.ui.utils.DriverManager;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+@Tag("ui")
+@Tag("smoke")
 class LoginTest {
 
     private LoginPage loginPage;

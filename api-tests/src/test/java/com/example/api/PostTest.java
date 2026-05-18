@@ -1,20 +1,17 @@
 package com.example.api;
 
-import io.qameta.allure.restassured.AllureRestAssured;
-import io.restassured.RestAssured;
 import io.restassured.response.Response;
-import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+
+import static com.example.api.ApiSpecifications.createdSpec;
+import static com.example.api.ApiSpecifications.requestSpec;
 import static io.restassured.RestAssured.given;
 import static org.assertj.core.api.Assertions.assertThat;
 
+@Tag("api")
+@Tag("smoke")
 public class PostTest {
-
-    @BeforeAll
-    static void setup() {
-        RestAssured.baseURI = "https://jsonplaceholder.typicode.com";
-        RestAssured.filters(new AllureRestAssured());
-    }
 
     @Test
     void shouldCreatePost() {
@@ -26,17 +23,13 @@ public class PostTest {
             }
             """;
 
-        Response response = given()
-            .header("Content-Type", "application/json")
+        Response response = given(requestSpec())
             .body(requestBody)
             .when().post("/posts")
-            .then()
-            .statusCode(201)
+            .then().spec(createdSpec())
             .extract().response();
 
-        // Sprawdź, czy ID się wygenerowało
-        Integer postId = response.jsonPath().getInt("id");
-        assertThat(postId).isGreaterThan(0);
+        assertThat(response.jsonPath().getInt("id")).isGreaterThan(0);
     }
 
     @Test
@@ -49,12 +42,10 @@ public class PostTest {
             }
             """;
 
-        Response response = given()
-            .header("Content-Type", "application/json")
+        Response response = given(requestSpec())
             .body(requestBody)
             .when().post("/posts")
-            .then()
-            .statusCode(201)
+            .then().spec(createdSpec())
             .extract().response();
 
         assertThat(response.jsonPath().getInt("id")).isGreaterThan(0);

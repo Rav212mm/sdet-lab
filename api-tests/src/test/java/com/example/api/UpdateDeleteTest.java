@@ -1,20 +1,17 @@
 package com.example.api;
 
-import io.qameta.allure.restassured.AllureRestAssured;
-import io.restassured.RestAssured;
 import io.restassured.response.Response;
-import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+
+import static com.example.api.ApiSpecifications.okSpec;
+import static com.example.api.ApiSpecifications.requestSpec;
 import static io.restassured.RestAssured.given;
 import static org.assertj.core.api.Assertions.assertThat;
 
+@Tag("api")
+@Tag("smoke")
 public class UpdateDeleteTest {
-
-    @BeforeAll
-    static void setup() {
-        RestAssured.baseURI = "https://jsonplaceholder.typicode.com";
-        RestAssured.filters(new AllureRestAssured());
-    }
 
     @Test
     void shouldUpdatePost() {
@@ -27,26 +24,26 @@ public class UpdateDeleteTest {
             }
             """;
 
-        Response response = given()
-            .header("Content-Type", "application/json")
+        Response response = given(requestSpec())
             .body(requestBody)
             .when().put("/posts/1")
-            .then()
-            .statusCode(200)
+            .then().spec(okSpec())
             .extract().response();
 
-        assertThat(response.jsonPath().getString("title")).isEqualTo("Updated title");
+        assertThat(response.jsonPath().getString("title"))
+            .as("PUT /posts/1 should return updated title")
+            .isEqualTo("Updated title");
     }
 
     @Test
     void shouldDeletePost() {
-        Response response = given()
+        Response response = given(requestSpec())
             .when().delete("/posts/1")
-            .then()
-            .statusCode(200)
+            .then().statusCode(200)
             .extract().response();
 
-        // Sprawdź, czy odpowiedź jest pusta
-        assertThat(response.asString().trim()).isEqualTo("{}");
+        assertThat(response.asString().trim())
+            .as("DELETE /posts/1 should return empty object")
+            .isEqualTo("{}");
     }
 }

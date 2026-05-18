@@ -3,6 +3,7 @@ package com.example.db;
 import io.qameta.allure.Description;
 import io.qameta.allure.Feature;
 import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.Tag;
 import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
@@ -15,6 +16,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @Testcontainers
 @Feature("Testy integracyjne — baza danych PostgreSQL")
+@Tag("db")
+@Tag("integration")
 class UserRepositoryTest {
 
     // static = jeden kontener dla wszystkich testów w klasie (szybciej)
