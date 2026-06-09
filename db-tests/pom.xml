@@ -55,14 +55,12 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
                     <environmentVariables>
-                        <DOCKER_HOST>npipe:////./pipe/docker_engine</DOCKER_HOST>
-                        <DOCKER_API_VERSION>1.47</DOCKER_API_VERSION>
+                        <DOCKER_HOST>tcp://localhost:2375</DOCKER_HOST>
                         <TESTCONTAINERS_RYUK_DISABLED>true</TESTCONTAINERS_RYUK_DISABLED>
                     </environmentVariables>
                     <systemPropertyVariables>
                         <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
-                        <api.version>1.47</api.version>
-                        <docker.host>npipe:////./pipe/docker_engine</docker.host>
+                        <api.version>1.41</api.version>
                     </systemPropertyVariables>
                 </configuration>
             </plugin>
