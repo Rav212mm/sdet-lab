@@ -1,8 +1,10 @@
 package com.sdet.ui.steps;
 
+import com.sdet.ui.model.SauceDemoUser;
 import com.sdet.ui.pages.LoginPage;
 import com.sdet.ui.utils.ConfigReader;
 import com.sdet.ui.utils.DriverManager;
+import com.sdet.ui.utils.TestDataFactory;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.qameta.allure.Allure;
@@ -22,6 +24,17 @@ public class LoginSteps {
 
     public LoginSteps(CommonSteps commonSteps) {
         this.commonSteps = commonSteps;
+    }
+
+    @Step("Log in as role: {role}")
+    @When("the user logs in as {string} role")
+    public void theUserLogsInAsRole(String role) {
+        SauceDemoUser user = TestDataFactory.userForRole(role);
+        withScreenshotOnFailure("Screen after failed login", () -> {
+            commonSteps.getLoginPage().enterUsername(user.username());
+            commonSteps.getLoginPage().enterPassword(user.password());
+            commonSteps.getLoginPage().clickLoginButton();
+        });
     }
 
     @Step("Enter valid credentials: username={username}, password={password}")

@@ -39,6 +39,7 @@
         <slf4j.version>2.0.13</slf4j.version>
         <gatling.version>3.11.5</gatling.version>
         <lombok.version>1.18.42</lombok.version>
+        <javafaker.version>1.0.2</javafaker.version>
 
         <!-- plugin versions -->
         <maven-surefire.version>3.2.5</maven-surefire.version>
@@ -199,6 +200,14 @@
                 <groupId>org.slf4j</groupId>
                 <artifactId>slf4j-simple</artifactId>
                 <version>${slf4j.version}</version>
+                <scope>test</scope>
+            </dependency>
+
+            <!-- JavaFaker -->
+            <dependency>
+                <groupId>com.github.javafaker</groupId>
+                <artifactId>javafaker</artifactId>
+                <version>${javafaker.version}</version>
                 <scope>test</scope>
             </dependency>
 
