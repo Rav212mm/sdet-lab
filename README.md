@@ -73,11 +73,24 @@ sdet-lab/
 │   ├── pages/                   #   BasePage, LoginPage, InventoryPage, CartPage, SearchPage
 │   ├── steps/                   #   step definitions + Hooks
 │   ├── runners/                 #   CucumberTestRunner
+│   ├── model/                   #   SauceDemoUser (record + Role enum), CheckoutData
 │   ├── utils/                   #   DriverManager, ConfigReader, TestDataFactory
 │   └── features/                #   login.feature, search.feature, shopping.feature
 └── perf-tests/                  # Gatling performance tests
     └── PostsSimulation.java     #   smoke (1 user) + load (ramp 50 users / 10s)
 ```
+
+---
+
+## Prerequisites
+
+| Tool | Required for |
+|---|---|
+| Java 21 | all modules |
+| Docker Desktop | `db-tests` (Testcontainers PostgreSQL) |
+| Chrome browser | `ui-tests` (Selenium WebDriver) |
+
+> **Windows note:** Docker Desktop must expose the daemon on `tcp://localhost:2375`. This is enabled by default in Docker Desktop ≥ 4.x with Linux containers mode. If `db-tests` cannot connect, check: Settings → General → "Expose daemon on tcp://localhost:2375 without TLS".
 
 ---
 
@@ -88,34 +101,35 @@ sdet-lab/
 # Linux/Mac
 ./mvnw clean test
 
-# Windows
-mvnw.cmd clean test
+# Windows (PowerShell)
+.\mvnw.cmd clean test
 ```
 
 **Single module:**
 ```bash
-mvn clean test -pl api-tests
-mvn clean test -pl ui-tests
-mvn clean test -pl core
-mvn clean test -pl perf-tests
+# Linux/Mac
+./mvnw clean test -pl api-tests
+./mvnw clean test -pl ui-tests
+./mvnw clean test -pl core
+./mvnw clean test -pl perf-tests
 
-# DB integration tests — requires Docker running locally
-mvn clean test -pl db-tests
+# DB integration tests — requires Docker Desktop running
+./mvnw clean test -pl db-tests
 ```
 
 **Performance tests — scenarios:**
 ```bash
 # Smoke (default): 1 user, 5 requests
-mvn clean test -pl perf-tests
+./mvnw clean test -pl perf-tests
 
 # Load: ramp 50 users / 10s, duration 1 min
-mvn clean test -pl perf-tests -Dscenario=load
+./mvnw clean test -pl perf-tests -Dscenario=load
 ```
 
 **UI tests with Cucumber tag filter:**
 ```bash
-mvn clean test -pl ui-tests -Dcucumber.filter.tags="@login"
-mvn clean test -pl ui-tests -Dcucumber.filter.tags="not @known-bug"
+./mvnw clean test -pl ui-tests -Dcucumber.filter.tags="@smoke"
+./mvnw clean test -pl ui-tests -Dcucumber.filter.tags="not @known-bug"
 ```
 
 **JUnit 5 tag filter (API + DB tests):**
@@ -133,13 +147,13 @@ All test classes carry `@Tag` annotations for selective execution:
 
 ```bash
 # Run only smoke tests across all modules
-mvn clean test -Dgroups=smoke
+./mvnw clean test -Dgroups=smoke
 
 # Run only API tests
-mvn clean test -pl api-tests -Dgroups=api
+./mvnw clean test -pl api-tests -Dgroups=api
 
 # Exclude slow integration tests
-mvn clean test -DexcludedGroups=integration
+./mvnw clean test -DexcludedGroups=integration
 ```
 
 ---
@@ -152,11 +166,11 @@ Allure reports require a one-time CLI installation: [allure.qameta.io/allure2](h
 
 ```bash
 # Generate and open report for API tests
-mvn clean test -pl api-tests
+./mvnw clean test -pl api-tests
 allure serve api-tests/target/allure-results
 
 # Generate and open report for UI tests
-mvn clean test -pl ui-tests
+./mvnw clean test -pl ui-tests
 allure serve ui-tests/target/allure-results
 ```
 
@@ -192,11 +206,11 @@ perf-tests/target/gatling/<simulation-timestamp>/index.html
 
 ```bash
 # Run tests, then open the report (PowerShell)
-mvn clean test -pl perf-tests
+.\mvnw.cmd clean test -pl perf-tests
 Start-Process (Get-ChildItem perf-tests/target/gatling/*/index.html | Select-Object -Last 1).FullName
 
 # Linux/Mac
-mvn clean test -pl perf-tests
+./mvnw clean test -pl perf-tests
 open perf-tests/target/gatling/*/index.html
 ```
 
