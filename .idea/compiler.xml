@@ -10,6 +10,7 @@
         <module name="api-tests" />
         <module name="perf-tests" />
         <module name="ui-tests" />
+        <module name="db-tests" />
       </profile>
     </annotationProcessing>
   </component>
