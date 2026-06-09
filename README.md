@@ -42,6 +42,7 @@ graph TD
 | API tests | REST Assured + JSON Schema Validator | 5.5.6 |
 | Contract testing | Pact (consumer + provider) | 4.6.16 |
 | UI tests | Selenium WebDriver + Cucumber BDD | 4.43.0 / 7.18.0 |
+| Test data | JavaFaker (Data Factory) | 1.0.2 |
 | DB integration | Testcontainers + PostgreSQL JDBC | 1.21.0 / 42.7.3 |
 | Reporting | Allure | 2.27.0 |
 | Performance tests | Gatling | 3.11.5 |
@@ -72,7 +73,7 @@ sdet-lab/
 │   ├── pages/                   #   BasePage, LoginPage, InventoryPage, CartPage, SearchPage
 │   ├── steps/                   #   step definitions + Hooks
 │   ├── runners/                 #   CucumberTestRunner
-│   ├── utils/                   #   DriverManager, ConfigReader, TestDataLoader
+│   ├── utils/                   #   DriverManager, ConfigReader, TestDataFactory
 │   └── features/                #   login.feature, search.feature, shopping.feature
 └── perf-tests/                  # Gatling performance tests
     └── PostsSimulation.java     #   smoke (1 user) + load (ramp 50 users / 10s)
@@ -243,3 +244,51 @@ UI tests run against Selenium Grid (`selenium/standalone-chrome:4.20`).
 |---|---|
 | Smoke | p95 < 2000 ms, errors < 1% |
 | Load | p95 < 1000 ms, mean < 500 ms, errors < 1%, throughput > 10 req/s |
+
+---
+
+## Test Data Factory
+
+UI tests use a **Data Factory** pattern instead of static JSON files, eliminating data collisions in parallel test runs.
+
+### SauceDemoUser — type-safe user lookup
+
+```java
+// by role string (from Cucumber step)
+SauceDemoUser user = TestDataFactory.userForRole("standard");
+
+// by enum constant
+SauceDemoUser user = TestDataFactory.userForRole(SauceDemoUser.Role.LOCKED);
+```
+
+Available roles:
+
+| Role enum | Username |
+|---|---|
+| `STANDARD` | `standard_user` |
+| `LOCKED` | `locked_out_user` |
+| `PROBLEM` | `problem_user` |
+| `PERFORMANCE_GLITCH` | `performance_glitch_user` |
+| `ERROR` | `error_user` |
+| `VISUAL` | `visual_user` |
+
+### CheckoutData — dynamic data with JavaFaker
+
+Each call generates a unique set — safe for parallel execution:
+
+```java
+CheckoutData data = TestDataFactory.randomCheckoutData();
+// data.firstName()  → e.g. "Emily"
+// data.lastName()   → e.g. "Hartmann"
+// data.postalCode() → e.g. "94102"
+```
+
+### Cucumber integration
+
+Steps reference roles by name, not hardcoded credentials:
+
+```gherkin
+When the user logs in as "standard" role
+```
+
+The step resolves `"standard"` → `TestDataFactory.userForRole("standard")` at runtime.
