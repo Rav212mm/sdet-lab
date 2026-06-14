@@ -259,7 +259,7 @@ UI tests run against Selenium Grid (`selenium/standalone-chrome:4.20`).
 | API Tests | `api-tests` | Rest Assured + Pact |
 | DB Integration Tests | `db-tests` | Testcontainers + PostgreSQL |
 
-- Maven dependencies cached with `actions/cache@v4` (key: `hashFiles('**/pom.xml')`)
+- Maven dependencies cached with `actions/cache@v5` (key: `hashFiles('**/pom.xml')`)
 - `fail-fast: false` — all modules run even if one fails
 - `CI Summary` job gates the overall result via `needs: test`
 
