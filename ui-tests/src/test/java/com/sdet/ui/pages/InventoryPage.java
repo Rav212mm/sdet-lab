@@ -57,10 +57,21 @@ public class InventoryPage extends BasePage {
         if (driver.getCurrentUrl().contains("cart.html")) {
             return;
         }
-        click(By.className("shopping_cart_link"));
-        // Wait for the actual navigation before callers query .cart_item, otherwise a slow
-        // SPA transition leaves us on the inventory page and the element wait times out (flaky)
-        wait.until(ExpectedConditions.urlContains("cart.html"));
+        By cartLink = By.className("shopping_cart_link");
+        // The cart icon re-renders when the badge count updates, so a native click is occasionally
+        // swallowed and no navigation happens. Click via JS and retry until the URL actually changes.
+        var shortWait = new org.openqa.selenium.support.ui.WebDriverWait(driver, java.time.Duration.ofSeconds(3));
+        for (int attempt = 0; attempt < 3; attempt++) {
+            WebElement link = wait.until(ExpectedConditions.elementToBeClickable(cartLink));
+            ((org.openqa.selenium.JavascriptExecutor) driver).executeScript("arguments[0].click();", link);
+            try {
+                shortWait.until(ExpectedConditions.urlContains("cart.html"));
+                return;
+            } catch (TimeoutException swallowedClick) {
+                // navigation did not happen — retry the click
+            }
+        }
+        throw new IllegalStateException("Failed to navigate to the cart page after 3 attempts");
     }
 
     public List<WebElement> getCartItems() {
