@@ -96,6 +96,19 @@ sdet-lab/
 
 ## How to Run Tests
 
+### Quick reference
+
+| Command | Scope | Tests |
+|---|---|---|
+| `./mvnw clean test` | All modules | 46 |
+| `./mvnw clean test -pl core` | Unit (Calculator) | 10 |
+| `./mvnw clean test -pl ui-tests` | Selenium + Cucumber | 13 |
+| `./mvnw clean test -pl api-tests` | REST Assured + Pact | 20 |
+| `./mvnw clean test -pl db-tests` | Testcontainers (needs Docker) | 3 |
+| `./mvnw clean test -pl perf-tests` | Gatling smoke | — |
+
+> On Windows use `.\mvnw.cmd` in place of `./mvnw`.
+
 **All modules:**
 ```bash
 # Linux/Mac
