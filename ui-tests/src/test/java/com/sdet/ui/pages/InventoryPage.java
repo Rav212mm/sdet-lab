@@ -53,7 +53,14 @@ public class InventoryPage extends BasePage {
     }
 
     public void goToCart() {
+        // Already on the cart page — avoid a redundant click that could land us back here mid-render
+        if (driver.getCurrentUrl().contains("cart.html")) {
+            return;
+        }
         click(By.className("shopping_cart_link"));
+        // Wait for the actual navigation before callers query .cart_item, otherwise a slow
+        // SPA transition leaves us on the inventory page and the element wait times out (flaky)
+        wait.until(ExpectedConditions.urlContains("cart.html"));
     }
 
     public List<WebElement> getCartItems() {
