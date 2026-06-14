@@ -173,6 +173,20 @@ All test classes carry `@Tag` annotations for selective execution:
 
 ## Viewing Reports
 
+### Open reports only (after a test run)
+
+Once tests have produced results, open the reports without re-running anything:
+
+| Report | Command (Linux/Mac) | Command (Windows PowerShell) |
+|---|---|---|
+| Allure — API | `allure serve api-tests/target/allure-results` | `allure serve api-tests/target/allure-results` |
+| Allure — UI | `allure serve ui-tests/target/allure-results` | `allure serve ui-tests/target/allure-results` |
+| Cucumber HTML | `open ui-tests/target/cucumber-reports/report.html` | `Start-Process ui-tests/target/cucumber-reports/report.html` |
+| Gatling | `open perf-tests/target/gatling/*/index.html` | `Start-Process (Get-ChildItem perf-tests/target/gatling/*/index.html \| Select-Object -Last 1).FullName` |
+| Surefire (plain text) | `cat <module>/target/surefire-reports/*.txt` | `Get-Content <module>/target/surefire-reports/*.txt` |
+
+The subsections below show how to generate the results in the first place.
+
 ### Allure (API tests + UI tests)
 
 Allure reports require a one-time CLI installation: [allure.qameta.io/allure2](https://allure.qameta.io/allure2/docs/latest/gettingstarted/installation/).
