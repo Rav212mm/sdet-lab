@@ -45,6 +45,7 @@
         <maven-surefire.version>3.2.5</maven-surefire.version>
         <maven-resources-plugin.version>3.3.0</maven-resources-plugin.version>
         <gatling-maven-plugin.version>4.9.6</gatling-maven-plugin.version>
+        <allure-maven-plugin.version>2.15.2</allure-maven-plugin.version>
     </properties>
 
     <dependencyManagement>

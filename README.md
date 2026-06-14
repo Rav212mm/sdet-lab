@@ -209,6 +209,17 @@ allure generate api-tests/target/allure-results -o api-tests/target/allure-repor
 # then open: api-tests/target/allure-report/index.html
 ```
 
+**No standalone CLI?** The `ui-tests` module bundles the `allure-maven` plugin, which
+downloads its own Allure tooling — no separate install needed:
+```bash
+# Generate a static report from existing results
+./mvnw -pl ui-tests io.qameta.allure:allure-maven:report
+# then open: ui-tests/target/site/allure-maven-plugin/index.html
+
+# Or generate and serve it in one step
+./mvnw -pl ui-tests io.qameta.allure:allure-maven:serve
+```
+
 ---
 
 ### Cucumber HTML report (UI tests)
