@@ -1,5 +1,6 @@
 package com.sdet.ui.steps;
 
+import com.sdet.ui.pages.InventoryPage;
 import com.sdet.ui.pages.LoginPage;
 import com.sdet.ui.utils.ConfigReader;
 import com.sdet.ui.utils.DriverManager;
@@ -21,5 +22,14 @@ public class CommonSteps {
 
     public LoginPage getLoginPage() {
         return loginPage;
+    }
+
+    private InventoryPage inventoryPage;
+
+    public InventoryPage getInventoryPage() {
+        if (inventoryPage == null) {
+            inventoryPage = new InventoryPage(DriverManager.getDriver());
+        }
+        return inventoryPage;
     }
 }

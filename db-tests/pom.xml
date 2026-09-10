@@ -54,10 +54,9 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
-                    <environmentVariables>
-                        <DOCKER_HOST>tcp://localhost:2375</DOCKER_HOST>
-                        <TESTCONTAINERS_RYUK_DISABLED>true</TESTCONTAINERS_RYUK_DISABLED>
-                    </environmentVariables>
+                    <!-- DOCKER_HOST is provided by the environment (Windows: Docker Desktop,
+                         CI/Linux: default Unix socket). RYUK is disabled via
+                         src/test/resources/testcontainers.properties. -->
                     <systemPropertyVariables>
                         <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
                         <api.version>1.41</api.version>
