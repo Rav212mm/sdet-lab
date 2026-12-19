@@ -37,7 +37,7 @@
         <pact.version>4.6.16</pact.version>
         <postgresql.version>42.7.15</postgresql.version>
         <slf4j.version>2.0.13</slf4j.version>
-        <gatling.version>3.11.5</gatling.version>
+        <gatling.version>3.17.0</gatling.version>
         <lombok.version>1.18.42</lombok.version>
         <javafaker.version>1.0.2</javafaker.version>
         <jacoco.version>0.8.12</jacoco.version>
@@ -45,7 +45,7 @@
         <!-- plugin versions -->
         <maven-surefire.version>3.2.5</maven-surefire.version>
         <maven-resources-plugin.version>3.3.0</maven-resources-plugin.version>
-        <gatling-maven-plugin.version>4.9.6</gatling-maven-plugin.version>
+        <gatling-maven-plugin.version>4.23.0</gatling-maven-plugin.version>
         <allure-maven-plugin.version>2.15.2</allure-maven-plugin.version>
     </properties>
 
