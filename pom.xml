@@ -31,7 +31,7 @@
         <allure.version>2.35.6</allure.version>
         <cucumber.version>7.18.0</cucumber.version>
         <testng.version>7.12.0</testng.version>
-        <logback.version>1.4.11</logback.version>
+        <logback.version>1.6.10</logback.version>
         <jackson.version>2.23.1</jackson.version>
         <jackson-annotations.version>2.23</jackson-annotations.version>
         <testcontainers.version>1.21.4</testcontainers.version>
