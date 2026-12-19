@@ -32,7 +32,8 @@
         <cucumber.version>7.18.0</cucumber.version>
         <testng.version>7.12.0</testng.version>
         <logback.version>1.4.11</logback.version>
-        <jackson.version>2.17.1</jackson.version>
+        <jackson.version>2.23.1</jackson.version>
+        <jackson-annotations.version>2.23</jackson-annotations.version>
         <testcontainers.version>1.21.4</testcontainers.version>
         <pact.version>4.7.7</pact.version>
         <postgresql.version>42.7.15</postgresql.version>
@@ -169,7 +170,7 @@
             <dependency>
                 <groupId>com.fasterxml.jackson.core</groupId>
                 <artifactId>jackson-annotations</artifactId>
-                <version>${jackson.version}</version>
+                <version>${jackson-annotations.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.fasterxml.jackson.core</groupId>
