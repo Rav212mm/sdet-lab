@@ -41,7 +41,7 @@
         <gatling.version>3.17.0</gatling.version>
         <lombok.version>1.18.42</lombok.version>
         <javafaker.version>1.0.2</javafaker.version>
-        <jacoco.version>0.8.12</jacoco.version>
+        <jacoco.version>0.8.16</jacoco.version>
 
         <!-- plugin versions -->
         <maven-surefire.version>3.2.5</maven-surefire.version>
