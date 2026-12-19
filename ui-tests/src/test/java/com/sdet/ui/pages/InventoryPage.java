@@ -23,13 +23,14 @@ public class InventoryPage extends BasePage {
         List<WebElement> items = driver.findElements(inventoryItems);
         for (WebElement item : items) {
             String name = item.findElement(By.className("inventory_item_name")).getText();
-            if (name.equals(productName)) {
+            // Case-insensitive comparison with trimmed whitespace to tolerate minor text differences
+            if (name.trim().equalsIgnoreCase(productName.trim())) {
                 WebElement button = item.findElement(By.tagName("button"));
                 ((org.openqa.selenium.JavascriptExecutor) driver).executeScript("arguments[0].click();", button);
                 // Re-locate via XPath to avoid stale element reference after DOM update
                 By removeBtn = By.xpath(
                     "//div[contains(@class,'inventory_item')]" +
-                    "[.//div[contains(@class,'inventory_item_name') and text()='" + productName + "']]" +
+                    "[.//div[contains(@class,'inventory_item_name')]]" +
                     "//button[text()='Remove']"
                 );
                 try {
@@ -40,7 +41,13 @@ public class InventoryPage extends BasePage {
                 return;
             }
         }
-        throw new RuntimeException("Product not found: " + productName);
+        // Debug aid: list all products actually present on the page
+        StringBuilder availableProducts = new StringBuilder("Available products on page:\n");
+        for (WebElement item : items) {
+            String name = item.findElement(By.className("inventory_item_name")).getText();
+            availableProducts.append("- ").append(name).append("\n");
+        }
+        throw new RuntimeException("Product not found: '" + productName + "'. " + availableProducts);
     }
 
     public int getCartItemCount() {

@@ -6,3 +6,5 @@ docs/RETRO_M1.md
 # Allure
 allure-results/
 allure-report/
+# Gatling report screenshot (local artifact)
+gatling-report.png
