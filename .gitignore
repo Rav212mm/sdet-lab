@@ -1,6 +1,7 @@
 target/
 *.class
 .idea/git_toolbox_prj.xml
+.idea/copilotDiffState.xml
 docs/RETRO_M1.md
 # Allure
 allure-results/
