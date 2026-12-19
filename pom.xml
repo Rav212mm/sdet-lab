@@ -23,7 +23,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
         <!-- library versions -->
-        <selenium.version>4.43.0</selenium.version>
+        <selenium.version>4.55.0</selenium.version>
         <junit.version>5.12.2</junit.version>
         <junit.platform.version>1.12.2</junit.platform.version>
         <rest-assured.version>5.5.6</rest-assured.version>
