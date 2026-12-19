@@ -25,7 +25,7 @@ public class DriverManager {
         if (gridUrl != null && !gridUrl.isBlank()) {
             // Selenium Grid node already has a display — no headless flag needed
             try {
-                return new RemoteWebDriver(URI.create(gridUrl), options);
+                return new RemoteWebDriver(URI.create(gridUrl).toURL(), options);
             } catch (Exception e) {
                 throw new RuntimeException("Cannot connect to Selenium Grid at: " + gridUrl, e);
             }
