@@ -33,9 +33,9 @@
         <testng.version>7.8.0</testng.version>
         <logback.version>1.4.11</logback.version>
         <jackson.version>2.17.1</jackson.version>
-        <testcontainers.version>1.21.0</testcontainers.version>
+        <testcontainers.version>1.21.4</testcontainers.version>
         <pact.version>4.6.16</pact.version>
-        <postgresql.version>42.7.3</postgresql.version>
+        <postgresql.version>42.7.15</postgresql.version>
         <slf4j.version>2.0.13</slf4j.version>
         <gatling.version>3.11.5</gatling.version>
         <lombok.version>1.18.42</lombok.version>
